@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading Produk - EXPOR MISAJA MITRA</title>
+<style>
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #e3f0fa;
+  margin: 0;
+  padding: 16px;
+  color: #02457a;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header {
+  background: white;
+  padding: 16px 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,100,150,0.08);
+  text-align: center;
+}
+
+.header h2 {
+  margin: 0;
+  color: #005c99;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.footer {
+  background: white;
+  padding: 14px 20px;
+  border-radius: 16px;
+  margin-top: 24px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,100,150,0.08);
+  color: #0369a1;
+  font-weight: 500;
+}
+
+.card {
+  background: white;
+  padding: 16px;
+  margin-top: 12px;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0,120,180,0.08);
+  border: 1px solid #d4eaff;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 6px 0;
+  font-size: 15px;
+  border-radius: 40px;
+  border: 1.5px solid #d0e5f0;
+  outline: none;
+  box-sizing: border-box;
+  background: white;
+}
+
+input:focus, select:focus {
+  border-color: #4aa3cf;
+  background: #f9fdff;
+}
+
+button {
+  background: #0088cc;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border: 1px solid #cceeff;
+  cursor: pointer;
+  transition: 0.1s;
+}
+
+button:hover {
+  background: #0077b3;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.deleteBtn {
+  background: #ff4545;
+  margin-top: 12px;
+}
+
+.deleteBtn:hover {
+  background: #ff5252;
+}
+
+.green {
+  color: #0f6e3f;
+  font-weight: 600;
+  background: #e2f3e2;
+  padding: 4px 14px;
+  border-radius: 30px;
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.red {
+  color: #080505;
+  font-weight: 600;
+  background: #ffbaba;
+  padding: 4px 14px;
+  border-radius: 30px;
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 16px;
+}
+
+.orange {
+  color: #b07219;
+  font-weight: 600;
+  background: #fff0d9;
+  padding: 4px 14px;
+  border-radius: 30px;
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+h2, h3 {
+  color: #015e91;
+  font-weight: 600;
+  margin: 16px 0 6px 0;
+  font-size: 20px;
+}
+
+hr {
+  border: none;
+  border-top: 2px solid #b8d9ed;
+  margin: 24px 0 12px 0;
+  opacity: 0.5;
+}
+
+#productList, #summary {
+  margin-top: 4px;
+}
+
+/* simple, clean, soft blue */
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h2> -EXPOR MISAJA MITRA-</h2>
+  <p style="margin: 6px 0 0 0; color: #3a7a99; font-size: 14px;">Expor produk</p>
+</div>
+<details>
+  <summary style="font-weight:bold;">
+  Container
+</summary>
+
+  <br>
+  <select id="containerSelect" onchange="switchContainer()"></select>
+  <button onclick="addContainer()">Tambah Container</button>
+
+  <br><br>
+  <input type="text" id="noContainerInput" placeholder="Masukkan No Container">
+  <button onclick="simpanNoContainer()">Simpan</button>
+  <button onclick="hapusContainer()" style="flex: 1; background: #ff4545;">Hapus Container</button>
+
+</details>
+
+<details>
+  <summary style="font-weight:bold;">
+  Masukan Produk
+</summary>
+
+  <input type="text" id="sizeInput" placeholder="Masukkan Size atau produk">
+  <input type="number" id="targetInput" placeholder="Masukkan Target">
+  <button onclick="addProduct()">+ Tambah Produk</button>
+
+  <div id="productList"></div>
+</details>
+
+<hr>
+<h2>Mode Hitung</h2>
+<select id="sizeSelect"></select>
+
+<input type="number" id="barisInput" placeholder="Masukkan Nomor Sap">
+
+<input type="number" id="jumlahInput" placeholder="Masukkan Jumlah">
+
+<div style="display: flex; gap: 8px;">
+  <button onclick="tambahJumlah()" style="flex: 2;">TAMBAH</button>
+  <button onclick="kurangiJumlah()" style="flex: 1; background: #0088cc;">KURANG</button>
+  <button onclick="undoLast()" style="flex: 1; background: #ff4545;">Hapus</button>
+</div>
+
+
+
+<h3>Jumlah</h3>
+
+<button onclick="downloadPDF()" style="margin-bottom:10px;">
+  Download PDF
+</button>
+
+<div id="summary"></div>
+
+
+<div class="footer">
+  -System Oleh Fahri Muhammad D 2026-
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</script>
+
+<script>
+
+let containers = JSON.parse(localStorage.getItem("containers")) || [];
+let activeContainerIndex = 0;
+
+// ===== INIT =====
+function init() {
+  if (containers.length === 0) {
+    addContainer();
+  } else {
+    updateContainerUI();
+    updateUI();
+  }
+}
+
+function saveData() {
+  localStorage.setItem("containers", JSON.stringify(containers));
+}
+
+// ===== CONTAINER SYSTEM =====
+function addContainer() {
+  const newContainer = {
+    name: "Container " + (containers.length + 1),
+    noContainer: "", // ✅ tambahkan ini
+    products: [],
+    historyLog: []
+  };
+
+  containers.push(newContainer);
+  activeContainerIndex = containers.length - 1;
+
+  saveData();
+  updateContainerUI();
+  updateUI();
+}
+
+function switchContainer() {
+  activeContainerIndex =
+    document.getElementById("containerSelect").selectedIndex;
+
+  updateUI();
+}
+
+function updateContainerUI() {
+  let select = document.getElementById("containerSelect");
+  select.innerHTML = "";
+
+  containers.forEach((c) => {
+    select.innerHTML += `<option>${c.name}</option>`;
+  });
+
+  select.selectedIndex = activeContainerIndex;
+}
+
+// ===== PRODUCT SYSTEM =====
+function getActiveContainer() {
+  return containers[activeContainerIndex];
+}
+
+function addProduct() {
+  let size = document.getElementById("sizeInput").value;
+  let target = parseInt(document.getElementById("targetInput").value);
+
+  if (!size || !target) return alert("Isi size dan target!");
+
+  getActiveContainer().products.push({ size, target, masuk: 0 });
+
+  saveData();
+  updateUI();
+
+  document.getElementById("sizeInput").value = "";
+  document.getElementById("targetInput").value = "";
+}
+
+function deleteProduct(size) {
+  if (!confirm("Yakin ingin menghapus produk ini?")) return;
+
+  let container = getActiveContainer();
+
+  container.products = container.products.filter(p => p.size !== size);
+  container.historyLog = container.historyLog.filter(h => h.size !== size);
+
+  saveData();
+  updateUI();
+}
+
+// ===== HITUNG =====
+function tambahJumlah() {
+  let size = document.getElementById("sizeSelect").value;
+  let jumlah = parseInt(document.getElementById("jumlahInput").value);
+  let baris = document.getElementById("barisInput").value;
+
+  if (!jumlah) return alert("Masukkan jumlah!");
+  if (!baris) return alert("Masukkan nomor baris!");
+
+  let container = getActiveContainer();
+  let produk = container.products.find(p => p.size === size);
+  if (!produk) return alert("Produk tidak ditemukan!");
+
+  produk.masuk += jumlah;
+
+  container.historyLog.push({ size, jumlah, baris });
+
+  saveData();
+  document.getElementById("jumlahInput").value = "";
+  document.getElementById("barisInput").value = "";
+  updateUI();
+}
+
+function kurangiJumlah() {
+  let size = document.getElementById("sizeSelect").value;
+  let jumlah = parseInt(document.getElementById("jumlahInput").value);
+  let baris = document.getElementById("barisInput").value;
+
+  if (!jumlah) return alert("Masukkan jumlah!");
+  if (!baris) return alert("Masukkan nomor baris!");
+
+  let container = getActiveContainer();
+  let produk = container.products.find(p => p.size === size);
+  if (!produk) return alert("Produk tidak ditemukan!");
+
+  if (produk.masuk - jumlah < 0)
+    return alert("Jumlah tidak boleh minus!");
+
+  produk.masuk -= jumlah;
+
+  container.historyLog.push({
+    size,
+    jumlah: -jumlah,
+    baris
+  });
+
+  saveData();
+  document.getElementById("jumlahInput").value = "";
+  document.getElementById("barisInput").value = "";
+  updateUI();
+}
+
+function undoLast() {
+  let container = getActiveContainer();
+  if (container.historyLog.length === 0)
+    return alert("Tidak ada data!");
+
+  let last = container.historyLog.pop();
+  let produk = container.products.find(p => p.size === last.size);
+
+  if (produk) {
+    produk.masuk -= last.jumlah;
+  }
+
+  saveData();
+  updateUI();
+}
+
+// ===== UI =====
+function updateUI() {
+
+  let container = getActiveContainer();
+
+  // ✅ Sinkronisasi No Container saat pindah
+  document.getElementById("noContainerInput").value =
+    container.noContainer || "";
+
+  let list = document.getElementById("productList");
+  let select = document.getElementById("sizeSelect");
+  let summary = document.getElementById("summary");
+
+  let selectedValue = select.value;
+
+  list.innerHTML = "";
+  select.innerHTML = "";
+  summary.innerHTML = "";
+
+  container.products.forEach(p => {
+    list.innerHTML += `<div class="card">${p.size} - Target: ${p.target}</div>`;
+    select.innerHTML += `<option value="${p.size}">${p.size}</option>`;
+
+    let sisa = p.target - p.masuk;
+    let statusClass = "red";
+    let statusText = `Sisa ${sisa}`;
+
+    if (sisa === 0) {
+      statusClass = "green";
+      statusText = "TERCAPAI ✓";
+    } else if (sisa < 0) {
+      statusClass = "orange";
+      statusText = `Lebih ${Math.abs(sisa)}`;
+    }
+
+    let riwayatBaris = container.historyLog
+      .filter(h => h.size === p.size)
+      .map(h => `<li>${h.baris}. ${h.jumlah}</li>`)
+      .join("");
+
+    summary.innerHTML += `
+      <div class="card">
+        <div style="font-size:17px;font-weight:600;margin-bottom:6px;">
+          ${p.size}
+        </div>
+        <div>Masuk: ${p.masuk} / ${p.target}</div>
+        <span class="${statusClass}">${statusText}</span>
+
+        ${riwayatBaris ? `
+        <details style="margin-top:10px;">
+          <summary style="cursor:pointer;font-weight:600;color:#0369a1;">
+            Detail
+          </summary>
+          <ul style="padding-left:18px;margin:8px 0;font-size:13px;">
+            ${riwayatBaris}
+          </ul>
+        </details>
+        ` : ""}
+
+        <button class="deleteBtn" onclick="deleteProduct('${p.size}')">
+          Hapus Produk
+        </button>
+      </div>
+    `;
+  });
+
+  if (selectedValue && container.products.some(p => p.size === selectedValue)) {
+    select.value = selectedValue;
+  }
+}
+
+// ===== SIMPAN NO CONTAINER =====
+function simpanNoContainer() {
+  let container = getActiveContainer();
+  let input = document.getElementById("noContainerInput").value;
+
+  if (!container) {
+    alert("Container tidak ditemukan!");
+    return;
+  }
+
+  container.noContainer = input;
+  saveData();
+  alert("No Container berhasil disimpan!");
+}
+
+// ===== HAPUS CONTAINER =====
+function hapusContainer() {
+
+  if (!confirm("Yakin ingin menghapus container ini?")) return;
+
+  containers.splice(activeContainerIndex, 1);
+
+  if (containers.length === 0) {
+    containers.push({
+      name: "Container 1",
+      noContainer: "",
+      products: [],
+      historyLog: []
+    });
+    activeContainerIndex = 0;
+  } else {
+    activeContainerIndex = 0;
+  }
+
+  saveData();
+  updateContainerUI();
+  updateUI();
+}
+
+// ===== DOWNLOAD PDF =====
+async function downloadPDF() {
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  let container = getActiveContainer();
+  if (!container) return alert("Container tidak ditemukan!");
+
+  let y = 20;
+
+  let today = new Date();
+  let tanggalFix = `${today.getDate()}/${today.getMonth()+1}/${today.getFullYear()}`;
+
+  doc.setFontSize(14);
+
+  doc.text(`No Container: ${container.noContainer || "-"}`, 20, y);
+  y += 10;
+
+  doc.text(`Tanggal Export: ${tanggalFix}`, 20, y);
+  y += 15;
+
+  container.products.forEach(p => {
+
+    doc.text(`Produk: ${p.size}`, 20, y); y += 8;
+    doc.text(`Target: ${p.target}`, 20, y); y += 8;
+    doc.text(`Total Masuk: ${p.masuk}`, 20, y); y += 10;
+
+    let riwayat = container.historyLog.filter(h => h.size === p.size);
+
+    riwayat.forEach(h => {
+      doc.text(`${h.baris}) ${h.jumlah}`, 25, y);
+      y += 7;
+
+      if (y > 270) {
+        doc.addPage();
+        y = 20;
+      }
+    });
+
+    y += 10;
+  });
+
+  doc.save(container.name + ".pdf");
+}
+
+init();
+
+</script>
+
+</body>
+</html>
